@@ -1,0 +1,19 @@
+{
+  "name": "naijacorp",
+  "private": true,
+  "workspaces": [
+    "web"
+  ],
+  "packageManager": "bun@1.3.10",
+  "devDependencies": {
+    "node-appwrite": "^33.1.0"
+  },
+  "scripts": {
+    "dev": "bun run --cwd web dev",
+    "build": "bun run --cwd web build",
+    "start": "bun run --cwd web start",
+    "lint": "bun run --cwd web lint",
+    "setup:appwrite": "bun run infra/appwrite/setup_collections.ts",
+    "pipeline": "python pipeline/src/run_pipeline.py"
+  }
+}

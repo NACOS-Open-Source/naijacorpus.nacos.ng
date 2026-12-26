@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "proc_record.schema.json",
+  "title": "ProcRecord",
+  "description": "Pipeline-processed record (PROC tier): RAW events grouped into candidate translations with consensus scores.",
+  "type": "object",
+  "required": ["doc_id", "sentence_index", "source_text", "translations", "computed_at"],
+  "properties": {
+    "doc_id": {
+      "type": "string"
+    },
+    "sentence_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_text": {
+      "type": "string",
+      "description": "Source sentence text"
+    },
+    "language": {
+      "type": "string",
+      "description": "Target language code"
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["translation_id", "text", "votes", "agreement_ratio", "accuracy_tier"],
+        "properties": {
+          "translation_id": {
+            "type": "string",
+            "description": "sha256(text)[:16]"
+          },
+          "text": {
+            "type": "string"
+          },
+          "votes": {
+            "type": "object",
+            "properties": {
+              "accurate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minor_error": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inaccurate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["accurate", "minor_error", "inaccurate", "total"]
+          },
+          "agreement_ratio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Share of votes cast for the dominant verdict"
+          },
+          "accuracy_tier": {
+            "enum": ["gold", "silver", "bronze", "contested", "unverified"],
+            "description": "Consensus tier derived from vote distribution"
+          },
+          "gemma_score": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 10,
+            "description": "LLM-judge score; null when the judge output failed to parse"
+          },
+          "slide_score": {
+            "type": ["number", "null"],
+            "description": "SLIDE reference-free document-window eval score (0-1), null when not computable"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "computed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

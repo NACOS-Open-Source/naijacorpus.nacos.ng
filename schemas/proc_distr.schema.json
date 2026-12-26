@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "proc_distr.schema.json",
+  "title": "ProcDistr",
+  "description": "Public distribution tier (PROC_DISTR) for GitHub / Hugging Face. Contributor identities and internal ids are stripped.",
+  "type": "object",
+  "required": [
+    "doc_id",
+    "sentence_index",
+    "source_text",
+    "translation",
+    "agreement_ratio",
+    "accuracy_tier"
+  ],
+  "properties": {
+    "doc_id": {
+      "type": "string"
+    },
+    "sentence_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_text": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "translation": {
+      "type": "string"
+    },
+    "agreement_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "accuracy_tier": {
+      "enum": ["gold", "silver", "bronze", "contested", "unverified"]
+    },
+    "gemma_score": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 10
+    },
+    "slide_score": {
+      "type": ["number", "null"]
+    }
+  },
+  "additionalProperties": false,
+  "not": {
+    "anyOf": [
+      { "required": ["contributor_id"] },
+      { "required": ["translation_id"] },
+      { "required": ["chapter"] },
+      { "required": ["zone"] }
+    ]
+  }
+}

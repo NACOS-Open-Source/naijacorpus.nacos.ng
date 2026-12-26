@@ -1,0 +1,99 @@
+name: Pipeline (RAW → PROC → PROC_DISTR → HuggingFace)
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      gemma:
+        description: "Run the Gemma LLM judge (costs OpenRouter credits)"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [admin-run]
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    env:
+      APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT }}
+      APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
+      APPWRITE_DATABASE_ID: ${{ secrets.APPWRITE_DATABASE_ID }}
+      APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_DATASET_REPO: ${{ secrets.HF_DATASET_REPO }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt huggingface_hub
+
+      - name: Export RAW from Appwrite
+        run: python infra/export_raw.py --out raw_export.jsonl
+
+      - name: Run pipeline
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.gemma }}" = "true" ] && [ -n "$OPENROUTER_API_KEY" ]; then
+            FLAGS="--gemma"
+          fi
+          python pipeline/src/run_pipeline.py \
+            --raw raw_export.jsonl \
+            --proc-out proc.jsonl \
+            --distr-out proc_distr.jsonl \
+            --seed data/seed/sample_seed.jsonl \
+            $FLAGS
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-${{ github.run_number }}
+          path: |
+            raw_export.jsonl
+            proc.jsonl
+            proc_distr.jsonl
+          retention-days: 90
+
+      - name: Publish to HuggingFace
+        if: env.HF_TOKEN != '' && env.HF_DATASET_REPO != ''
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          python - <<'EOF'
+          import os
+          import shutil
+          from huggingface_hub import HfApi
+
+          repo = os.environ["HF_DATASET_REPO"]
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.create_repo(repo_id=repo, repo_type="dataset", exist_ok=True)
+
+          os.makedirs("hf_publish", exist_ok=True)
+          shutil.copy("proc_distr.jsonl", "hf_publish/proc_distr.jsonl")
+          shutil.copy("data/hf/README.md", "hf_publish/README.md")
+
+          api.upload_folder(
+              repo_id=repo,
+              repo_type="dataset",
+              folder_path="hf_publish",
+              commit_message="Daily pipeline export",
+          )
+          print(f"Published proc_distr.jsonl to https://huggingface.co/datasets/{repo}")
+          EOF
+
+      - name: Warn when HuggingFace is not configured
+        if: env.HF_TOKEN == '' || env.HF_DATASET_REPO == ''
+        run: echo "::warning::HF_TOKEN/HF_DATASET_REPO not set — outputs kept as artifacts only."

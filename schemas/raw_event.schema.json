@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "raw_event.schema.json",
+  "title": "RawEvent",
+  "description": "Append-only raw contribution event (RAW tier). Rows are never updated or deleted.",
+  "type": "object",
+  "required": [
+    "id",
+    "event_type",
+    "doc_id",
+    "sentence_index",
+    "source_language",
+    "target_language",
+    "contributor_id",
+    "payload",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique event id"
+    },
+    "event_type": {
+      "description": "Kind of contribution",
+      "enum": ["translation_submitted", "verification_submitted"]
+    },
+    "doc_id": {
+      "type": "string",
+      "description": "Seed document identifier"
+    },
+    "sentence_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Position of the sentence within the source document"
+    },
+    "source_language": {
+      "type": "string",
+      "description": "BCP-47 style code, e.g. en (Nigerian English)"
+    },
+    "target_language": {
+      "type": "string",
+      "description": "e.g. ha, yo, ig, pcm (Pidgin)"
+    },
+    "contributor_id": {
+      "type": "string",
+      "description": "Internal user id — stripped on distribution export"
+    },
+    "chapter": {
+      "type": "string",
+      "description": "NACOS chapter of the contributor (onboarding field)"
+    },
+    "zone": {
+      "type": "string",
+      "description": "Geo-political zone of the chapter (onboarding field)"
+    },
+    "primary_language": {
+      "type": "string",
+      "description": "Contributor's primary language (onboarding field)"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "source_text": {
+          "type": "string",
+          "description": "Snapshot of the source sentence (translation_submitted)"
+        },
+        "translation": {
+          "type": "string",
+          "description": "Submitted translation text (translation_submitted)"
+        },
+        "translation_id": {
+          "type": "string",
+          "description": "sha256(translation text)[:16] — target of a verification vote"
+        },
+        "verdict": {
+          "enum": ["accurate", "minor_error", "inaccurate"],
+          "description": "Cross-verification verdict"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional free-text note"
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of submission"
+    },
+    "client_meta": {
+      "type": "object",
+      "description": "Optional client metadata (locale, device class)",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

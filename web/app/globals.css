@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root {
+  --naija-green: #008751;
+  --naija-white: #ffffff;
+}
+
+::selection {
+  background: rgba(0, 135, 81, 0.25);
+}
