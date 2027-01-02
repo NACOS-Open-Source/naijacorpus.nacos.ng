@@ -61,8 +61,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pipeline-${{ github.run_number }}
+          # Never add raw_export.jsonl: it holds contributor ids, and this repository is public.
           path: |
-            raw_export.jsonl
             proc.jsonl
             proc_distr.jsonl
           retention-days: 90
