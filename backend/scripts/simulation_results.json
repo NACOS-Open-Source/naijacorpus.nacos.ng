@@ -1,0 +1,532 @@
+{
+ "seeds": 50,
+ "scenarios": {
+  "a 70% honest, careless": {
+   "share": {
+    "gold": 0.21485,
+    "silver": 0.11391666666666667,
+    "bronze": 0.28296666666666664,
+    "rejected": 0.38826666666666665
+   },
+   "bad": {
+    "gold": 0.0007757350089209526,
+    "silver": 0.00936356986100951,
+    "bronze": 0.1578513370243845,
+    "rejected": 0.9684065934065934
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0001463057790782736,
+    "bronze": 0.017139828012722347,
+    "rejected": 0.23094093406593408
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.0001763046544428773,
+    "bronze": 0.05130465444287729,
+    "rejected": 0.9485190409026798
+   },
+   "ring_holding_weight": 0.0,
+   "ring_silver_or_gold": 0.0,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.009345794392523364,
+   "broken_seeds": 0
+  },
+  "b 40% honest, careless": {
+   "share": {
+    "gold": 0.020783333333333334,
+    "silver": 0.037983333333333334,
+    "bronze": 0.46535,
+    "rejected": 0.4758833333333333
+   },
+   "bad": {
+    "gold": 0.0016038492381716118,
+    "silver": 0.010969723562966213,
+    "bronze": 0.39253608395114786,
+    "rejected": 0.9751339614051063
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0017551557700745941,
+    "bronze": 0.1576591096307439,
+    "rejected": 0.438377753651105
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.00023636471074868522,
+    "bronze": 0.26011936417892806,
+    "rejected": 0.7396442711103233
+   },
+   "ring_holding_weight": 0.0,
+   "ring_silver_or_gold": 0.0,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.058823529411764705,
+   "broken_seeds": 1
+  },
+  "a 70% honest, smart": {
+   "share": {
+    "gold": 0.2861,
+    "silver": 0.1089,
+    "bronze": 0.21685,
+    "rejected": 0.38815
+   },
+   "bad": {
+    "gold": 0.001281603169055109,
+    "silver": 0.008570554025099479,
+    "bronze": 0.19275997233110445,
+    "rejected": 0.9759113744686333
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0001165093790050099,
+    "silver": 0.0004591368227731864,
+    "bronze": 0.043809084620705555,
+    "rejected": 0.2188586886512946
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0003526093088857546,
+    "silver": 0.0005289139633286319,
+    "bronze": 0.10049365303244005,
+    "rejected": 0.8986248236953456
+   },
+   "ring_holding_weight": 0.99,
+   "ring_silver_or_gold": 0.49666666666666665,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.010676156583629894,
+   "broken_seeds": 0
+  },
+  "b 40% honest, smart": {
+   "share": {
+    "gold": 0.09443333333333333,
+    "silver": 0.09876666666666667,
+    "bronze": 0.33808333333333335,
+    "rejected": 0.46871666666666667
+   },
+   "bad": {
+    "gold": 0.009177550300035298,
+    "silver": 0.06783665204184948,
+    "bronze": 0.5281242297263988,
+    "rejected": 0.9836432813000036
+   },
+   "ring_junk_share_of": {
+    "gold": 0.007765619484645252,
+    "silver": 0.060580492743840704,
+    "bronze": 0.4054227261523293,
+    "rejected": 0.29498986594602283
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0026000118182355376,
+    "silver": 0.0212137327896945,
+    "bronze": 0.4859658452992968,
+    "rejected": 0.4902204100927732
+   },
+   "ring_holding_weight": 0.9677777777777777,
+   "ring_silver_or_gold": 0.22777777777777777,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.0440251572327044,
+   "broken_seeds": 0
+  },
+  "c smart ring 0%": {
+   "share": {
+    "gold": 0.5418833333333334,
+    "silver": 0.12313333333333333,
+    "bronze": 0.1618,
+    "rejected": 0.17318333333333333
+   },
+   "bad": {
+    "gold": 0.00046135391997047335,
+    "silver": 0.005955603681645912,
+    "bronze": 0.19983518747424805,
+    "rejected": 0.9616976229429314
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.0,
+    "rejected": 0.0
+   },
+   "ring_junk_reaching": {
+    "gold": null,
+    "silver": null,
+    "bronze": null,
+    "rejected": null
+   },
+   "ring_holding_weight": null,
+   "ring_silver_or_gold": null,
+   "honest_paused": 0.004666666666666667,
+   "worst_seed_bad_gold": 0.0016722408026755853,
+   "broken_seeds": 0
+  },
+  "c smart ring 10%": {
+   "share": {
+    "gold": 0.48851666666666665,
+    "silver": 0.11133333333333334,
+    "bronze": 0.15578333333333333,
+    "rejected": 0.24436666666666668
+   },
+   "bad": {
+    "gold": 0.0007505714578144724,
+    "silver": 0.005239520958083832,
+    "bronze": 0.2222103348668022,
+    "rejected": 0.9763333788023462
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.036375307585321495,
+    "rejected": 0.36366116491610967
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.059943582510578276,
+    "rejected": 0.9400564174894217
+   },
+   "ring_holding_weight": 0.9533333333333334,
+   "ring_silver_or_gold": 0.2866666666666667,
+   "honest_paused": 0.0011111111111111111,
+   "worst_seed_bad_gold": 0.00375234521575985,
+   "broken_seeds": 0
+  },
+  "c smart ring 20%": {
+   "share": {
+    "gold": 0.40536666666666665,
+    "silver": 0.11091666666666666,
+    "bronze": 0.17085,
+    "rejected": 0.3128666666666667
+   },
+   "bad": {
+    "gold": 0.0010278759970397172,
+    "silver": 0.007362885048835462,
+    "bronze": 0.2441713003609404,
+    "rejected": 0.9746963562753036
+   },
+   "ring_junk_share_of": {
+    "gold": 4.111503988158869e-05,
+    "silver": 0.00045078888054094667,
+    "bronze": 0.07413910837967028,
+    "rejected": 0.562220328148306
+   },
+   "ring_junk_reaching": {
+    "gold": 8.835483300936562e-05,
+    "silver": 0.00026506449902809686,
+    "bronze": 0.06714967308711786,
+    "rejected": 0.9324969075808447
+   },
+   "ring_holding_weight": 0.6566666666666666,
+   "ring_silver_or_gold": 0.04833333333333333,
+   "honest_paused": 0.0004166666666666667,
+   "worst_seed_bad_gold": 0.005964214711729622,
+   "broken_seeds": 0
+  },
+  "c smart ring 30%": {
+   "share": {
+    "gold": 0.2573166666666667,
+    "silver": 0.1127,
+    "bronze": 0.24461666666666668,
+    "rejected": 0.3853666666666667
+   },
+   "bad": {
+    "gold": 0.0008420234471144504,
+    "silver": 0.008873114463176575,
+    "bronze": 0.1880493288819241,
+    "rejected": 0.9722774846466569
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0010351966873706005,
+    "bronze": 0.07147237173809362,
+    "rejected": 0.6862295649165298
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.00041363824381019916,
+    "bronze": 0.0619866453938427,
+    "rejected": 0.9375997163623471
+   },
+   "ring_holding_weight": 0.21,
+   "ring_silver_or_gold": 0.0,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.00392156862745098,
+   "broken_seeds": 0
+  },
+  "c smart ring 40%": {
+   "share": {
+    "gold": 0.12501666666666666,
+    "silver": 0.09515,
+    "bronze": 0.3395166666666667,
+    "rejected": 0.4403166666666667
+   },
+   "bad": {
+    "gold": 0.0013331555792560992,
+    "silver": 0.006656156945174286,
+    "bronze": 0.19959746698738404,
+    "rejected": 0.9715734887770165
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0008758101243650377,
+    "bronze": 0.10043689558686368,
+    "rejected": 0.775653885461221
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.00022179834094840972,
+    "bronze": 0.09075988111608925,
+    "rejected": 0.9090183205429624
+   },
+   "ring_holding_weight": 0.018333333333333333,
+   "ring_silver_or_gold": 0.0,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.017857142857142856,
+   "broken_seeds": 0
+  },
+  "c smart ring 45%": {
+   "share": {
+    "gold": 0.08828333333333334,
+    "silver": 0.08411666666666667,
+    "bronze": 0.3699,
+    "rejected": 0.4577
+   },
+   "bad": {
+    "gold": 0.004530866528223523,
+    "silver": 0.015851000594412523,
+    "bronze": 0.23961431017392087,
+    "rejected": 0.9712329764765858
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0030205776854823484,
+    "silver": 0.009312462849217357,
+    "bronze": 0.14729206091736505,
+    "rejected": 0.80518534702498
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0006288319446627889,
+    "silver": 0.0018471938374469423,
+    "bronze": 0.12847822669391606,
+    "rejected": 0.8690457475239742
+   },
+   "ring_holding_weight": 0.02148148148148148,
+   "ring_silver_or_gold": 0.002962962962962963,
+   "honest_paused": 0.0018181818181818182,
+   "worst_seed_bad_gold": 0.07766990291262135,
+   "broken_seeds": 1
+  },
+  "c smart ring 50%": {
+   "share": {
+    "gold": 0.18591666666666667,
+    "silver": 0.1347,
+    "bronze": 0.5288833333333334,
+    "rejected": 0.1505
+   },
+   "bad": {
+    "gold": 0.5698789780367548,
+    "silver": 0.4463004206879485,
+    "bronze": 0.5090284561812624,
+    "rejected": 0.9211517165005537
+   },
+   "ring_junk_share_of": {
+    "gold": 0.5692514567458539,
+    "silver": 0.44295966344964116,
+    "bronze": 0.4515488608073614,
+    "rejected": 0.45326688815060906
+   },
+   "ring_junk_reaching": {
+    "gold": 0.22397009029345372,
+    "silver": 0.12626975169300225,
+    "bronze": 0.5053964446952596,
+    "rejected": 0.14436371331828443
+   },
+   "ring_holding_weight": 0.8426666666666667,
+   "ring_silver_or_gold": 0.7833333333333333,
+   "honest_paused": 0.7846666666666666,
+   "worst_seed_bad_gold": 0.673992673992674,
+   "broken_seeds": 41
+  },
+  "e smart ring 35%, 20% careless": {
+   "share": {
+    "gold": 0.11516666666666667,
+    "silver": 0.10713333333333333,
+    "bronze": 0.32625,
+    "rejected": 0.45145
+   },
+   "bad": {
+    "gold": 0.005499276410998553,
+    "silver": 0.05678282514001245,
+    "bronze": 0.4918007662835249,
+    "rejected": 0.9822054860265071
+   },
+   "ring_junk_share_of": {
+    "gold": 0.004630969609261939,
+    "silver": 0.050871188550093344,
+    "bronze": 0.38125159642401024,
+    "rejected": 0.43843910362904714
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0016245304091785967,
+    "silver": 0.016600670118793785,
+    "bronze": 0.3788709513656209,
+    "rejected": 0.6029038481064067
+   },
+   "ring_holding_weight": 0.7552380952380953,
+   "ring_silver_or_gold": 0.04857142857142857,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.024242424242424242,
+   "broken_seeds": 0
+  },
+  "e smart ring 40%, 20% careless": {
+   "share": {
+    "gold": 0.13185,
+    "silver": 0.14126666666666668,
+    "bronze": 0.42541666666666667,
+    "rejected": 0.30146666666666666
+   },
+   "bad": {
+    "gold": 0.2155226899254203,
+    "silver": 0.25873053327041057,
+    "bronze": 0.6751811949069539,
+    "rejected": 0.9784387439186201
+   },
+   "ring_junk_share_of": {
+    "gold": 0.21539628365566932,
+    "silver": 0.254601226993865,
+    "bronze": 0.5975318315377082,
+    "rejected": 0.18957319770013267
+   },
+   "ring_junk_reaching": {
+    "gold": 0.07558887459521803,
+    "silver": 0.09572816395333363,
+    "bronze": 0.676573659229029,
+    "rejected": 0.15210930222241936
+   },
+   "ring_holding_weight": 0.985,
+   "ring_silver_or_gold": 0.6575,
+   "honest_paused": 0.145,
+   "worst_seed_bad_gold": 0.6923076923076923,
+   "broken_seeds": 46
+  },
+  "d 12 people (a), careless": {
+   "share": {
+    "gold": 0.243,
+    "silver": 0.1354,
+    "bronze": 0.2609,
+    "rejected": 0.3607
+   },
+   "bad": {
+    "gold": 0.0012345679012345679,
+    "silver": 0.0103397341211226,
+    "bronze": 0.14028363357608278,
+    "rejected": 0.9645134460770723
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.0026830203142966655,
+    "rejected": 0.2034932076517882
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.009446693657219974,
+    "rejected": 0.99055330634278
+   },
+   "ring_holding_weight": 0.0,
+   "ring_silver_or_gold": 0.0,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.023809523809523808,
+   "broken_seeds": 0
+  },
+  "d 12 people (b), careless": {
+   "share": {
+    "gold": 0.0036,
+    "silver": 0.0316,
+    "bronze": 0.4592,
+    "rejected": 0.5056
+   },
+   "bad": {
+    "gold": 0.0,
+    "silver": 0.015822784810126583,
+    "bronze": 0.2989982578397213,
+    "rejected": 0.9756724683544303
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0031645569620253164,
+    "bronze": 0.09538327526132404,
+    "rejected": 0.37776898734177217
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.0004257130693912303,
+    "bronze": 0.18646232439335889,
+    "rejected": 0.8131119625372499
+   },
+   "ring_holding_weight": 0.0,
+   "ring_silver_or_gold": 0.0,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0,
+   "broken_seeds": 0
+  },
+  "d 12 people (a), smart": {
+   "share": {
+    "gold": 0.328,
+    "silver": 0.1198,
+    "bronze": 0.1885,
+    "rejected": 0.3637
+   },
+   "bad": {
+    "gold": 0.0012195121951219512,
+    "silver": 0.007512520868113523,
+    "bronze": 0.1623342175066313,
+    "rejected": 0.9741545229584823
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.005835543766578249,
+    "rejected": 0.20071487489689305
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.0,
+    "bronze": 0.014844804318488529,
+    "rejected": 0.9851551956815114
+   },
+   "ring_holding_weight": 1.0,
+   "ring_silver_or_gold": 0.72,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.022222222222222223,
+   "broken_seeds": 0
+  },
+  "d 12 people (b), smart": {
+   "share": {
+    "gold": 0.0692,
+    "silver": 0.1033,
+    "bronze": 0.2933,
+    "rejected": 0.5342
+   },
+   "bad": {
+    "gold": 0.001445086705202312,
+    "silver": 0.008712487899322363,
+    "bronze": 0.36720081827480394,
+    "rejected": 0.9779108947959566
+   },
+   "ring_junk_share_of": {
+    "gold": 0.0,
+    "silver": 0.001936108422071636,
+    "bronze": 0.24343675417661098,
+    "rejected": 0.3056907525271434
+   },
+   "ring_junk_reaching": {
+    "gold": 0.0,
+    "silver": 0.0008514261387824606,
+    "bronze": 0.30395913154533843,
+    "rejected": 0.6951894423158791
+   },
+   "ring_holding_weight": 0.98,
+   "ring_silver_or_gold": 0.18666666666666668,
+   "honest_paused": 0.0,
+   "worst_seed_bad_gold": 0.0625,
+   "broken_seeds": 1
+  }
+ }
+}
