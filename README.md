@@ -33,6 +33,7 @@ naijacorpus.nacos.ng/                  # application root (this directory)
 │   │   ├── export_distr.py            # Strips PII/internal ids → clean JSONL
 │   │   └── run_pipeline.py            # Orchestrates RAW → PROC → PROC_DISTR
 │   └── requirements.txt
+├── backend/                           # Python backend on Appwrite (see backend/README.md)
 ├── schemas/                           # JSON Schemas for the three data tiers
 ├── infra/appwrite/
 │   └── setup_collections.ts           # Bun script: DB, collections & indexes
@@ -108,7 +109,9 @@ python pipeline/src/run_pipeline.py --raw raw_export.jsonl \
    the `pipeline/` directory stays Appwrite-free)
 2. `run_pipeline.py` produces `proc.jsonl` + `proc_distr.jsonl`
 3. Outputs are uploaded as workflow artifacts (90 days)
-4. `proc_distr.jsonl` is published to the HuggingFace dataset repo
+
+`.github/workflows/publish-dataset.yml` copies the dataset from the new backend to
+Hugging Face every day. The pipeline above no longer publishes there.
 
 Triggers: daily cron (03:17 UTC), the **Run pipeline now** button in `/admin`,
 or a manual `workflow_dispatch` (with an optional `gemma` checkbox — the LLM

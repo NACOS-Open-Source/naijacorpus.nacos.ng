@@ -1,4 +1,4 @@
-name: Pipeline (RAW → PROC → PROC_DISTR → HuggingFace)
+name: Pipeline (RAW → PROC → PROC_DISTR)
 
 on:
   schedule:
@@ -27,8 +27,6 @@ jobs:
       APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
       APPWRITE_DATABASE_ID: ${{ secrets.APPWRITE_DATABASE_ID }}
       APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      HF_DATASET_REPO: ${{ secrets.HF_DATASET_REPO }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +37,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r pipeline/requirements.txt huggingface_hub
+        run: pip install -r pipeline/requirements.txt
 
       - name: Export RAW from Appwrite
         run: python infra/export_raw.py --out raw_export.jsonl
@@ -66,34 +64,3 @@ jobs:
             proc.jsonl
             proc_distr.jsonl
           retention-days: 90
-
-      - name: Publish to HuggingFace
-        if: env.HF_TOKEN != '' && env.HF_DATASET_REPO != ''
-        env:
-          HF_HUB_DISABLE_TELEMETRY: "1"
-        run: |
-          python - <<'EOF'
-          import os
-          import shutil
-          from huggingface_hub import HfApi
-
-          repo = os.environ["HF_DATASET_REPO"]
-          api = HfApi(token=os.environ["HF_TOKEN"])
-          api.create_repo(repo_id=repo, repo_type="dataset", exist_ok=True)
-
-          os.makedirs("hf_publish", exist_ok=True)
-          shutil.copy("proc_distr.jsonl", "hf_publish/proc_distr.jsonl")
-          shutil.copy("data/hf/README.md", "hf_publish/README.md")
-
-          api.upload_folder(
-              repo_id=repo,
-              repo_type="dataset",
-              folder_path="hf_publish",
-              commit_message="Daily pipeline export",
-          )
-          print(f"Published proc_distr.jsonl to https://huggingface.co/datasets/{repo}")
-          EOF
-
-      - name: Warn when HuggingFace is not configured
-        if: env.HF_TOKEN == '' || env.HF_DATASET_REPO == ''
-        run: echo "::warning::HF_TOKEN/HF_DATASET_REPO not set — outputs kept as artifacts only."
